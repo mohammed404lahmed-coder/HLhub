@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>HL SCRIPT HUB</title>
+
+<style>
+:root{
+--main:#00ffcc;
+--bg1:#0f0f0f;
+--bg2:#000;
+}
+
+body{
+margin:0;
+font-family:system-ui;
+background:linear-gradient(to bottom,var(--bg1),var(--bg2));
+color:white;
+text-align:center;
+transition:0.4s;
+}
+
+header{
+padding:25px;
+font-size:36px;
+font-weight:bold;
+color:var(--main);
+text-shadow:0 0 20px var(--main);
+}
+
+#search{
+width:85%;
+max-width:360px;
+padding:13px;
+margin-top:10px;
+border-radius:12px;
+border:none;
+outline:none;
+background:rgba(255,255,255,0.05);
+color:white;
+text-align:center;
+}
+
+.container{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:16px;
+margin-top:25px;
+}
+
+.card{
+width:340px;
+padding:18px;
+background:rgba(255,255,255,0.06);
+border:1px solid var(--main);
+border-radius:18px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+box-shadow:0 0 25px var(--main);
+}
+
+.btn{
+width:300px;
+padding:14px;
+margin:10px auto;
+border-radius:14px;
+border:1px solid var(--main);
+background:rgba(255,255,255,0.05);
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn:hover{
+background:var(--main);
+color:black;
+}
+
+.section{
+display:none;
+margin-top:30px;
+}
+
+.toast{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+background:var(--main);
+color:black;
+padding:10px 15px;
+border-radius:10px;
+opacity:0;
+transition:0.3s;
+}
+
+/* 🎨 الثيم */
+select{
+padding:10px;
+border-radius:10px;
+border:1px solid var(--main);
+background:#111;
+color:white;
+margin-top:10px;
+}
+
+/* 🔐 شاشة الدخول */
+#login{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- 🔐 LOGIN -->
+<div id="login">
+<h2>🔐 دخول الموقع</h2>
+
+<input id="code" placeholder="أدخل الكود" style="
+padding:12px;
+border-radius:10px;
+border:none;
+text-align:center;
+">
+
+<button onclick="checkCode()" style="
+margin-top:10px;
+padding:12px 20px;
+border-radius:10px;
+background:#00ffcc;
+border:none;
+cursor:pointer;
+font-weight:bold;
+">دخول</button>
+
+<p id="err" style="color:red;"></p>
+</div>
+
+<header>HL SCRIPT HUB 🔥</header>
+
+<input id="search" onkeyup="search()" placeholder="ابحث...">
+
+<!-- 🎨 ثيمات -->
+<select onchange="setTheme(this.value)">
+<option value="dark">🌑 Dark</option>
+<option value="blue">🔵 Blue</option>
+<option value="purple">🟣 Purple</option>
+<option value="green">🟢 Green</option>
+<option value="red">🔴 Red</option>
+</select>
+
+<!-- 🏠 -->
+<div id="home" class="container">
+
+<div class="card" onclick="openPage('blox')">🍎 Blox Fruits</div>
+<div class="card" onclick="openPage('random')">🎲 عشوائي سكربتات</div>
+<div class="card" onclick="openPage('hoshi')">🌌 Hoshi Hub</div>
+<div class="card" onclick="openPage('delta')">📂 Delta Executor</div>
+
+</div>
+
+<!-- 🍎 -->
+<div id="blox" class="section">
+<h2>🍎 Blox Fruits</h2>
+<button class="btn" onclick="copy('blox')">نسخ</button>
+<button class="btn" onclick="back()">رجوع</button>
+</div>
+
+<!-- 🎲 -->
+<div id="random" class="section">
+<h2>🎲 عشوائي سكربتات</h2>
+<button class="btn" onclick="copy('random')">نسخ عشوائي</button>
+<button class="btn" onclick="back()">رجوع</button>
+</div>
+
+<!-- 🌌 -->
+<div id="hoshi" class="section">
+<h2>🌌 Hoshi Hub</h2>
+<button class="btn" onclick="copy('hoshi')">نسخ</button>
+<button class="btn" onclick="back()">رجوع</button>
+</div>
+
+<!-- 📂 DELTA -->
+<div id="delta" class="section">
+<h2>📂 Delta Executor</h2>
+
+<button class="btn" onclick="window.open('https://delta.filenetwork.vip/android.html')">
+📱 Android Delta
+</button>
+
+<button class="btn" onclick="copy('iosdelta')">
+📱 iPhone Delta
+</button>
+
+<button class="btn" onclick="back()">رجوع</button>
+</div>
+
+<!-- 🔔 -->
+<div id="toast">تم النسخ 🔥</div>
+
+<script>
+
+/* 🔐 التحقق */
+function checkCode(){
+let code=document.getElementById("code").value;
+
+if(code==="404"){
+document.getElementById("login").style.display="none";
+localStorage.setItem("auth","ok");
+}else{
+document.getElementById("err").innerText="❌ كود خطأ";
+}
+}
+
+/* فتح */
+function openPage(id){
+document.querySelectorAll('.section').forEach(e=>e.style.display='none');
+document.getElementById('home').style.display='none';
+document.getElementById(id).style.display='block';
+}
+
+/* رجوع */
+function back(){
+document.querySelectorAll('.section').forEach(e=>e.style.display='none');
+document.getElementById('home').style.display='flex';
+}
+
+/* نسخ */
+function copy(type){
+
+let script="";
+
+if(type==="blox"){
+script=`loadstring(game:HttpGet("https://raw.githubusercontent.com/chocolascript-glitch/Chocola-script/refs/heads/main/Chocola-Desync.lua"))()`;
+}
+
+if(type==="hoshi"){
+script=`loadstring(game:HttpGet("https://raw.githubusercontent.com/zenikeit/script/refs/heads/main/HoshiHub-NoKey"))()`;
+}
+
+if(type==="random"){
+let list=[
+`loadstring(game:HttpGet("https://raw.githubusercontent.com/DjnSc/FLIX-FPS/refs/heads/main/Djn_FLIX.lua"))()`,
+`loadstring(game:HttpGet("https://raw.githubusercontent.com/DjnSc/DjnSc_FPS/refs/heads/main/Djn-FPS-Booster.lua"))()`
+];
+script=list[Math.floor(Math.random()*list.length)];
+}
+
+if(type==="iosdelta"){
+script=`https://delta-executor.com/direct-install-ipa/`;
+}
+
+navigator.clipboard.writeText(script);
+toast();
+}
+
+/* بحث */
+function search(){
+let v=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(v)?"block":"none";
+});
+}
+
+/* 🎨 ثيمات */
+function setTheme(t){
+
+const themes={
+dark:{m:'#00ffcc',b1:'#0f0f0f',b2:'#000'},
+blue:{m:'#00aaff',b1:'#001a33',b2:'#000814'},
+purple:{m:'#b300ff',b1:'#12001f',b2:'#000'},
+green:{m:'#00ff66',b1:'#001a10',b2:'#000'},
+red:{m:'#ff0033',b1:'#1a0000',b2:'#000'}
+};
+
+let c=themes[t];
+
+document.documentElement.style.setProperty('--main',c.m);
+document.documentElement.style.setProperty('--bg1',c.b1);
+document.documentElement.style.setProperty('--bg2',c.b2);
+
+localStorage.setItem("theme",t);
+}
+
+/* تحميل */
+window.onload=function(){
+
+let auth=localStorage.getItem("auth");
+
+if(auth==="ok"){
+document.getElementById("login").style.display="none";
+}
+
+let t=localStorage.getItem("theme")||"dark";
+setTheme(t);
+}
+
+/* إشعار */
+function toast(){
+let t=document.getElementById('toast');
+t.style.opacity=1;
+setTimeout(()=>t.style.opacity=0,1200);
+}
+
+</script>
+
+</body>
+</html>
